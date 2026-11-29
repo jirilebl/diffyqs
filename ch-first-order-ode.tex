@@ -57,7 +57,7 @@ of antiderivatives).  There really exists only one integral and that
 is the definite integral.
 The only reason for the indefinite integral notation is that we can always
 write an antiderivative as a definite integral.  That is, by the fundamental
-theorem of calculus, we can always write
+theorem of calculus, we can write
 $\int f(x) \,dx + C$ as
 \begin{equation*}
 \int_{x_0}^x f(t) \,dt + C .
@@ -166,10 +166,12 @@ Now we solve for $y$ (actually for $\lvert y \rvert$).
 e^{kx-kD} =
 e^{-kD} e^{k x} .
 \end{equation*}
-If we replace $e^{-kD}$ with an arbitrary constant $C$, we can
-get rid of the absolute value bars (which we can do as $D$ was arbitrary).  In
-this way, we
-also incorporate the solution $y=0$.  We get the same general solution as
+As $D$ was arbitrary,
+we can replace $e^{-kD}$ by an arbitrary positive constant $C$.
+If we allow $C$ to be negative, we get rid of
+the absolute value bars.
+By allowing $C=0$,
+we also incorporate the solution $y=0$.  We get the same general solution as
 we guessed before, $y = Ce^{kx}$.
 \end{example}
 
@@ -349,14 +351,14 @@ $y = e^x + \frac{x^2}{2} + 9$
 }
 
 \begin{exercise}
-Solve $x' = \frac{1}{x^2}$, $x(1)=1$.
+Solve $\frac{dx}{dt} = \frac{1}{x^2}$, $x(1)=1$.
 \end{exercise}
 \exsol{%
 $x = {(3t-2)}^{1/3}$
 }
 
 \begin{exercise}
-Solve $x' = \frac{1}{\cos(x)}$, $x(0)=\frac{\pi}{4}$.
+Solve $\frac{dx}{dt} = \frac{1}{\cos(x)}$, $x(0)=\frac{\pi}{4}$.
 \end{exercise}
 \exsol{%
 $x = \sin^{-1} \bigl(t+\nicefrac{1}{\sqrt{2}}\bigr)$
@@ -440,7 +442,7 @@ at $x$ if its value was $y$.  In other words, $f(x,y)$ is the slope
 of a solution whose graph runs through the
 point $(x,y)$.  At a point $(x,y)$, we draw a short line
 with the slope $f(x,y)$.
-For example, if $f(x,y) = xy$, then at point $(2,1.5)$ we draw a
+For example, if $f(x,y) = xy$, then at the point $(2,1.5)$ we draw a
 short line of slope $xy = 2 \times 1.5 = 3$.  If $y(x)$ is a solution
 and $y(2) = 1.5$, then the equation mandates that $y'(2) = 3$.
 See \figurevref{1.3:fig0}.
@@ -643,7 +645,7 @@ y' = y^2, \qquad y(0) = A .
 
 We know how to solve this equation.  First assume that $A \neq 0$,
 so $y$ is not equal to zero at least for some $x$ near 0.  So
-$x' = \nicefrac{1}{y^2}$, so
+$\frac{dx}{dy} = \nicefrac{1}{y^2}$, so
 $x = \nicefrac{-1}{y} + C$, so $y = \frac{1}{C-x}$.  If $y(0) = A$, then
 $C = \nicefrac{1}{A}$ so
 \begin{equation*}
@@ -866,7 +868,8 @@ Suppose it did. Notice that
 $y'(0) = 1$.  As the derivative is positive at $0$,
 $y(x) > 0$ for small positive $x$.
 But then for those $x$, we have $y'(x) = f\bigl(y(x)\bigr) = 0$.
-So $y$ is constant for $x > 0$, that makes it constant up to $x=0$ and
+So $y$ is constant for small $x > 0$.
+That makes it constant up to $x=0$ and
 $y(0)=0$.  So $y(x)=0$ for small positive $x$,
 but we just said that $y(x) > 0$
 for small positive $x$.
@@ -1076,8 +1079,9 @@ are called \emph{singular solutions\index{singular solution}}.
 We still solve for the constants using initial conditions in implicit
 solutions as usual.  For example, consider the initial condition
 $y(0)=1$.  We can discount the solution $y=0$.  In the implicit solution,
-let us plug in $x=0$ and $y=1$ to get $1^2 + 2 \ln \, \lvert 1 \rvert = 0^2 +
-D$, in other words, $D=1$.  So the solution for this initial condition
+let us plug in $x=0$ and $y=1$ to get
+$1^2 + 2 \ln \, \lvert 1 \rvert = 0^2 + D$.
+In other words, $D=1$.  So the solution for this initial condition
 is $y^2 + 2 \ln \, \lvert y \rvert = x^2 + 1$, but only the part of this
 implicit solution that is positive as that is what our initial condition requires.
 
@@ -1369,7 +1373,7 @@ by dividing by $r(x)$.
 The function $r(x)$ is called the \emph{\myindex{integrating factor}} and the
 method is called the \emph{\myindex{integrating factor method}}.
 
-We are looking for a function $r(x)$, such that if
+We are looking for a function $r(x)$ such that if
 we differentiate it, we get the same function back multiplied by $p(x)$.
 That seems like a job for the exponential function!  Let
 \begin{equation*}
@@ -1552,7 +1556,7 @@ In the form \eqref{lineq:eq1}, it is
 
 Let us solve.  The integrating factor is
 \begin{equation*}
-r(t) = \exp \left( \int \frac{3}{60+2t} dt  \right)
+r(t) = \exp \left( \int \frac{3}{60+2t} \, dt  \right)
 =
 \exp \left( \frac{3}{2} \ln (60+2t) \right)
 =
@@ -1567,7 +1571,7 @@ We multiply both sides of the equation by $r(t)$ and simplify,
 \frac{d}{dt}\left[
 {(60+2t)}^{3/2} x \right]
 & =
-0.5{(60+2t)}^{3/2} .\\
+0.5{(60+2t)}^{3/2} .
 \end{align*}
 We integrate and solve,
 \begin{align*}
@@ -2221,7 +2225,7 @@ $x' = 0.1 x(5-x)$, we see that
 \begin{cases}
 5 & \text{if } \; x(0) > 0 , \\
 0 & \text{if } \; x(0) = 0 , \\
-\text{DNE or } {-\infty} & \text{if } \; x(0) < 0 . \\
+\text{DNE or } {-\infty} & \text{if } \; x(0) < 0 .
 \end{cases}
 \end{equation*}
 Here DNE means \myquote{does not exist.}  From just looking at the slope
@@ -2230,8 +2234,8 @@ cannot quite decide what happens if $x(0) < 0$.  It could be that the
 solution does not exist for $t$ all the way to $\infty$.
 Think of the equation $x' = x^2$.
 We have seen that solutions only exist for some finite period of time.
-Same can happen
-here.  In our example equation above it turns out that the
+The same can happen
+here.  In our example equation above, the
 solution does not exist for all time, but to see that we would have to solve
 the equation.  In any case, the solution does go to $-\infty$, but it may get
 there rather quickly.
@@ -2470,7 +2474,7 @@ $\frac{dx}{dt} = kx(M-x)$.
 Suppose we modify our harvesting.  We will only harvest
 an amount proportional to the current population.  In other words, we harvest $hx$
 per unit of time
-for some $h > 0$ (similar to earlier example with $h$ replaced with $hx$).
+for some $h > 0$ (similar to the earlier example with $h$ replaced with $hx$).
 \begin{tasks}
 \task Construct the differential equation.
 \task Show that if $kM > h$, then
@@ -2786,7 +2790,8 @@ assumption that the error halves each time
 
 \begin{exercise}
 In the table above, suppose you do not know the error.  Take
-the approximate values of the function in the last two lines,
+the approximate values of the function in the last two lines
+and
 assume that the error halves.  Can you estimate the
 error in the last line from this information?  Does it (approximately) agree with the
 table?  Now do it for the first two rows.  Does this agree with the table?
@@ -2874,7 +2879,7 @@ considerations.  Such problems are sometimes called
 \emph{stiff}\index{stiff problem}.
 In the worst case, the numerical computations might be
 giving us bogus numbers that look like a correct answer.  Just because the
-numbers seem to have stabilized after successive halving, does not mean that we must
+numbers seem to have stabilized after successive halving does not mean that we must
 have the right answer.
 \end{itemize}
 
@@ -3151,7 +3156,7 @@ a vector, that is, a direction and a magnitude.
 As $M$ and $N$ are functions of $(x,y)$, we have a \emph{\myindex{vector field}}.
 A vector field $\vec{v}$ that comes from an exact equation is a so-called
 \emph{\myindex{conservative vector field}}, that is, a vector field that comes with a
-potential function $F(x,y)$, such that
+potential function $F(x,y)$ such that
 \begin{equation*}
 \vec{v} = \left( \frac{\partial F}{\partial x} ,\frac{\partial F}{\partial
 y} \right) .
@@ -3178,7 +3183,7 @@ What we
 are saying is that the work required to move a heavy box from the ground
 floor to the roof only depends on the change in potential energy.
 The work done is the same
-no matter what path we took; if we took the stairs or the elevator.
+no matter what path we took, the stairs or the elevator.
 Although if we took the elevator, the elevator did the work for us.
 Movement along the curves $F(x,y) = C$ requires no work done, such as
 the heavy box sliding along without accelerating or braking on a perfectly
@@ -3434,8 +3439,9 @@ When $x=-1$, the term in front of $\frac{dy}{dx}$ is zero,
 and our explicit solution is not valid.
 The given equation has no solution (for $y(x)$) through $x=-1$, but
 the equation $(x^2+y^2) \, dx + 2y(x+1) \, dy = 0$ does have
-a solution $x=-1$.  In fact, one could solve for $x$ in terms
-of $y$ for any initial condition.  The solution is messy,
+a solution $x=-1$.  In fact, one could solve $F(x,y)=C$
+for $x$ in terms of $y$ for any initial condition.
+The solution is messy,
 so we leave it as $\frac{1}{3}x^3 + xy^2 + y^2 = C$.
 \end{example}
 
@@ -3580,7 +3586,7 @@ Therefore, we look at the exact equation
 \begin{equation*}
 y + \frac{xy+1}{y} \frac{dy}{dx} = 0 .
 \end{equation*}
-The reader should double check that this equation is exact.
+The reader should double-check that this equation is exact.
 We follow the procedure for exact equations
 \begin{equation*}
 F(x,y) = xy + A(y) ,
@@ -3626,11 +3632,11 @@ Find the integrating factors for the following equations making them into
 exact equations:
 \begin{tasks}(2)
 \task
-$e^{xy} \, dx + \frac{y}{x} e^{xy} \, dy = 0$
+$\frac{y}{x} e^{xy} \, dx + e^{xy} \, dy = 0$
 \task
 $\frac{e^x+y^3}{y^2} \, dx + 3x \, dy = 0$
 \task
-$4(y^2+x) \, dx + \frac{2x+2y^2}{y} \, dy = 0$
+$\frac{2x+2y^2}{y} \, dx + 4(y^2+x) \, dy = 0$
 \task
 $2\sin(y) \, dx + x\cos(y)\, dy = 0$
 \end{tasks}
@@ -3804,8 +3810,8 @@ Consider
 \begin{equation*}
 \alpha u_x + u_t = 0, \qquad u(x,0) = f(x) ,
 \end{equation*}
-where $\alpha$ is a constant.
-This particular equation, $\alpha u_x + u_t = 0$, is
+where $\alpha$ is a nonzero constant.
+This equation is
 called the \emph{\myindex{transport equation}}.
 
 The data will propagate along curves called characteristics.  The
