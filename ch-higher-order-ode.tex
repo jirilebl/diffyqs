@@ -20,8 +20,11 @@ y'' + p(x)y' + q(x)y = f(x) ,
 \end{equation}
 where $p(x) = \nicefrac{B(x)}{A(x)}$, $q(x) = \nicefrac{C(x)}{A(x)}$, and
 $f(x) = \nicefrac{F(x)}{A(x)}$.
-The word \emph{linear\index{linear equation}} means that the equation contains no powers or
-functions of $y$, $y'$, and $y''$.
+As before, the word \emph{linear\index{linear equation}} means that
+$y$, $y'$, and $y''$ appear only linearly:
+No higher powers, nonlinear functions, or products of $y$, $y'$, and $y''$ appear.
+The functions $A(x)$,
+$B(x)$, $C(x)$, and $D(x)$, on the other hand, can be arbitrary.
 
 In the special case when $f(x) = 0$, we have a so-called
 \emph{homogeneous\index{homogeneous linear equation}}
@@ -169,7 +172,7 @@ $y = C_1 y_1 + C_2 y_2$?
 
 The answer is affirmative!  Provided that $y_1$ and $y_2$ are different enough in
 the following sense.  We say $y_1$ and $y_2$ are \emph{\myindex{linearly
-independent}} if one is not a constant multiple of the other.
+independent}} if neither is a constant multiple of the other.
 
 \begin{theorem}
 Let $p, q$ be continuous functions on some interval.
@@ -240,7 +243,7 @@ The equation for $w$ is then
 $xw' + 3 w = 0$.  We find a solution, $w = Cx^{-3}$, and we find an 
 antiderivative $v = \frac{-C}{2x^2}$.
 Hence $y_2 = y_1 v = \frac{-C}{2x}$.
-Any $C$ works and so $C=-2$ makes $y_2 = \nicefrac{1}{x}$.  Thus, the
+Any nonzero $C$ works and so $C=-2$ makes $y_2 = \nicefrac{1}{x}$.  Thus, the
 general solution is $y = C_1 x + C_2\nicefrac{1}{x}$.
 
 Since we have a formula for the solution to the first-order linear equation,
@@ -320,7 +323,8 @@ show that
 \begin{equation*}
 y_2(x) = y_1(x) \int \frac{e^{-\int p(x)\,dx}}{{\bigl(y_1(x)\bigr)}^2} \,dx
 \end{equation*}
-is also a solution.
+is also a solution
+(assume $y_1(x) \neq 0$ for simplicity).
 \end{exercise}
 
 \begin{exercise}[\myindex{Chebyshev's equation of order 1}]
@@ -370,7 +374,8 @@ $y=5$
 
 \begin{exercise}
 Find the general solution to
-$x y'' + y' = 0$.  Hint: It is a first-order ODE in $y'$.
+$x y'' + y' = 0$ (assume $x > 0$).
+Hint: It is a first-order ODE in $y'$.
 \end{exercise}
 \exsol{%
 $y=C_1 \ln(x) + C_2$
@@ -1099,9 +1104,10 @@ equations.
 
 \begin{theorem}
 If $y_1$, $y_2$, \ldots, $y_n$ are linearly independent solutions of the
-homogeneous equation \eqref{hol:eqlinhom}, then
+homogeneous equation \eqref{hol:eqlinhom},
+with $p_0, p_1, \ldots, p_{n-1}$ continuous on an interval $I$, then
 the general solution to 
-\eqref{hol:eqlinhom} can be written as
+\eqref{hol:eqlinhom} on $I$ is
 \begin{equation*}
 y(x) = C_1 y_1(x) + C_2 y_2(x) + \cdots + C_n y_n(x) .
 \end{equation*}
@@ -1130,14 +1136,19 @@ We divide through by $e^{rx}$.  Then
 \begin{equation*}
 r^3 - 3 r^2 - r + 3 = 0 .
 \end{equation*}
-The trick now is to find the roots.  There is a formula for the roots of
-degree 3 and 4 polynomials, but it is very complicated.  There is no formula
-for higher degree polynomials.  That does not mean that the roots do not
-exist.  There are always
+The trick now is finding the roots.
+For degree 2 there is the quadratic formula.
+For degrees 3 and 4, similar formulas exist
+but are quite complicated. 
+There are no such formulas for
+higher degree polynomials.
+That does not mean that the roots do not exist.
+There are always
 $n$ roots for an $n^{\text{th}}$ degree polynomial.  They may be
 repeated\index{repeated roots}
-and they may be complex.  Computers are pretty good at finding roots
-approximately for reasonable size polynomials.
+and they may be complex.
+In practice,
+computers are quite good at finding roots approximately.
 
 A good place to start is to plot the polynomial and check where it is zero.
 We can also simply try plugging in.  We
@@ -1204,8 +1215,7 @@ solution, and for the same reasons, we have the solutions
 \begin{equation*}
 e^{rx}, \quad xe^{rx}, \quad x^2 e^{rx}, \quad \ldots, \quad x^{k-1} e^{rx} .
 \end{equation*}
-We take a linear combination of these solutions to find the general
-solution.
+These solutions are linearly indepdent.
 
 \begin{example}
 Solve
@@ -1229,6 +1239,7 @@ r=1} + \underbrace{C_4}_{\text{from } r=0} .
 The case of complex roots is similar
 to second-order equations.
 Complex roots
+of polynomials with real coefficients
 always come in pairs $r = \alpha \pm i \beta$.  Suppose we have
 two such complex roots, each repeated $k$ times.
 The corresponding solution is
@@ -1442,6 +1453,7 @@ slides along the floor (or perhaps a damper is connected).
 Let $x$ be the displacement of the mass in meters ($x=0$ is the rest position), with
 $x$ growing to the right (away from the wall).
 The force exerted by the spring is proportional to the
+extension or
 compression of the spring by \myindex{Hooke's law}.
 Therefore, it is $kx$ in the negative direction.
 Similarly, the force exerted by friction is proportional
@@ -1815,8 +1827,8 @@ conditions, see \figurevref{mv:overdampedfig}.
 No oscillation happens.  In fact, the graph crosses the
 $t$-axis at most once.  To see why, we try to solve
 $0 = C_1 e^{r_1 t} + C_2 e^{r_2 t}$.
-Therefore, $C_1 e^{r_1 t} = - C_2 e^{r_2 t}$ and using laws of exponents we
-obtain
+We can assume $C_2 \neq 0$.
+So $C_1 e^{r_1 t} = - C_2 e^{r_2 t}$ and using laws of exponents
 \begin{equation*}
 \frac{-C_1}{C_2} = e^{(r_2-r_1) t} .
 \end{equation*}
@@ -2724,8 +2736,9 @@ the calculations are essentially the same), so we focus on this simple case.
 First, let us consider undamped ($c=0$) motion.
 We have the equation
 \begin{equation*}
-mx'' + kx = F_0 \cos (\omega t) .
+mx'' + kx = F_0 \cos (\omega t).
 \end{equation*}
+We assume $m, k, F_0 > 0$.
 This equation has the complementary solution (solution to the associated homogeneous
 equation)
 \begin{equation*}
@@ -2857,8 +2870,8 @@ x = C_1 \cos (\omega t) + C_2 \sin (\omega t)
 The important term is the last one (the particular solution we found).  
 This term grows without bound as $t \to \infty$.  In fact it
 oscillates 
-between $\frac{F_0 t}{2m\omega}$ and
-$\frac{- F_0 t}{2m\omega}$.  The first two terms only oscillate between
+between $\frac{-F_0 t}{2m\omega}$ and
+$\frac{F_0 t}{2m\omega}$.  The first two terms only oscillate between
 $\pm\sqrt{C_1^2 + C_2^2}$, which becomes smaller and smaller in proportion to
 the oscillations of the last term as $t$ gets larger.  In
 \figurevref{3.6:resonancefig}, we see the graph with $C_1=C_2=0$, $F_0 = 2$,
@@ -2904,7 +2917,8 @@ of course, some damping.  Our equation becomes
 \begin{equation} \label{3.6:deq}
 mx'' + cx' + kx = F_0 \cos (\omega t) ,
 \end{equation}
-for some $c > 0$.  We solved the homogeneous problem before.  We let
+for some $c > 0$ (and $m,k,F_0 > 0$).
+We already solved the homogeneous problem.  We let
 \begin{equation*}
 p = \frac{c}{2m},  \qquad \omega_0 = \sqrt{\frac{k}{m}} .
 \end{equation*}
@@ -2925,6 +2939,7 @@ C_1 e^{-p t} + C_2 t e^{-p t} & \text{if } \; c^2 = 4km , \\
 e^{-p t} \bigl( C_1 \cos (\omega_1 t) + C_2 \sin (\omega_1 t) \bigr) &
   \text{if } \; c^2 < 4km ,
 \end{cases}
+\avoidbreak
 \end{equation*}
 where $\omega_1 = \sqrt{\omega_0^2 - p^2}$.  In any case, we see that
 $x_c(t) \to 0$ as $t \to \infty$.
@@ -3181,16 +3196,22 @@ The earthquake induces an external force
 $F(t) = m A \omega^2 \cos (\omega t)$ newtons.
 \begin{tasks}
 \task
-What is the natural frequency of the water tower?
+What is the natural (angular) frequency $\omega_0$ of the water tower?
 \task
-If $\omega$ is not the natural frequency, find a formula for the maximal
-amplitude of the resulting oscillations of the water container (the maximal
-deviation from the rest position).  The motion will be a high-frequency wave
-modulated by a low-frequency wave, so simply find the constant in front of the
-sines.
+If $\omega$ is not the natural frequency,
+we want an upper bound for
+the maximal amplitude of the resulting oscillations of the water container (the maximal
+deviation from the rest position).  The motion $x(t)$
+can be written as a constant times a product of two sines, so find the
+absolute value of the constant in front of the sines
+as your bound.
+Note:
+When $\frac{\omega}{\omega_0}$ is an irrational number
+(so in general),
+$\lvert x(t) \rvert$ gets arbitrarily close to this number.
 \task
 Suppose $A = 1$ and an earthquake with frequency 0.5 cycles per second
-comes.  What is the amplitude of the oscillations?  Suppose that if the water
+comes.  What is the maximal amplitude (use the bound from part b) of the oscillations?  Suppose that if the water
 tower moves more than 1.5 meters from the rest position, the tower collapses.
 Will the tower collapse?
 \end{tasks}

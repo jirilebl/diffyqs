@@ -12,6 +12,8 @@ instead of \(x'\) to be less vague and we use
 "continuously" as it makes the problem unnecessarily complicated.  There just
 isn't any differentiable solution either.  Revise
 the solution in the back for this.
+<li>Make the intuitive description of "linear" in 1.4 and 2.1 a bit more
+precise.
 <li>In subsection 1.5.3, add a couple of sentences about
 the singular solutions arising from solving the separable equation for \(v.\)
 <li>Fix the erratum on "number of steps and halvings"
@@ -30,8 +32,17 @@ about the trivial case when the characteristic lines are vertical.
 <li>In Theorem 2.1.3, mention that we are working on
 some interval.
 <li><b>Assume \(a\neq 0\) in Exercises 2.1.6, 2.1.7, and 2.2.14</b> to fix an erratum.
+<li><b>In Exercise 2.1.8</b> explicitly tell the student to assume that
+\(y_1(x) \neq 0 .\)
+<li><b>Add "assume \(x \gt 0\)" to Exercise 2.1.104
+to avoid students getting lost in the domain.
 <li>After equation (2.3) assume that \(a \neq 0\) as
 are are implicitly assuming that.
+<li>In Theorem 2.3.3, assume the continuity of
+the coefficients as usual.
+<li>When saying that complex roots come in pairs, note that this is for
+"polynomials with real coefficients" so that the student doesn't get the
+incorrect idea.
 <li>Reword the paragraph about the relationship between damping
 and the length of the transient region in 2.6.2 to fix an erratum.
 Add a note about what happens above critical damping, and also add 
@@ -42,6 +53,10 @@ Explicitly state that \(k &gt; 1\) in 2.1 wherever it was implicitly required.
 \(x\) is positive rather than nonnegative, that avoids technicalities
 we don't want the reader to think about at this point.
 <li>Explicitly require that \(k &gt; 0\) in Example 2.2.1
+<li><b>Reword Exercise 2.6.5 part b) to fix an erratum.</b>  The constant
+sought is only an upper bound for the amplitude.  Also reword part a to
+subtly remind the reader of the difference between angular and regular
+frequency.
 <li>When introducing the fundamental matrix solution in 3.3, emphasize that
 we still mean that the columns are solutions to the homogeneous equation (we
 are still in the context of Theorem 3.3.1), which the student might have
