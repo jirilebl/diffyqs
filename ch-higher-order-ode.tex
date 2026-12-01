@@ -1294,7 +1294,7 @@ Find the general solution for $y''' + 2 y'' + 2 y' = 0$.
 \end{exercise}
 
 \begin{exercise}
-Suppose the characteristic equation for an ODE is
+Suppose the characteristic equation for a linear homogeneous constant-coefficient ODE is
 ${(r-1)}^2{(r-2)}^2 = 0$.
 \begin{tasks}
 \task
@@ -1309,10 +1309,11 @@ Suppose that a fourth-order equation has a solution
 $y = 2 e^{4x} x \cos x$.  
 \begin{tasks}
 \task
-Find such an equation.
+Find such a linear homogeneous constant-coefficient
+equation.
 \task
 Find the initial conditions that the given
-solution satisfies.
+solution satisfies (e.g.\ at $x=0$).
 \end{tasks}
 \end{exercise}
 
@@ -1325,7 +1326,7 @@ Let
 $f(x) = e^x - \cos x$, $g(x) = e^x + \cos x$, and $h(x) = \cos x$.
 Are $f(x)$, $g(x)$, and $h(x)$
 linearly independent?  If so, show
-it, if not, find a linear combination that works.
+it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 
 \begin{exercise}
@@ -1333,23 +1334,23 @@ Let
 $f(x) = 0$, $g(x) = \cos x$, and $h(x) = \sin x$.
 Are $f(x)$, $g(x)$, and $h(x)$
 linearly independent?  If so, show
-it, if not, find a linear combination that works.
+it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 
 \begin{exercise}
 Are $x$, $x^2$, and $x^4$
 linearly independent?  If so, show
-it, if not, find a linear combination that gives $0$.
+it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 
 \begin{exercise}
 Are $e^x$, $xe^x$, and $x^2e^x$
 linearly independent?  If so, show
-it, if not, find a linear combination that gives $0$.
+it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 
 \begin{exercise}
-Find an equation such that $y=xe^{-2x}\sin(3x)$ is a solution.
+Find a linear homogeneous constant-coefficient equation such that $y=xe^{-2x}\sin(3x)$ is a solution.
 \end{exercise}
 
 \setcounter{exercise}{100}
@@ -1394,7 +1395,7 @@ $y=0$
 
 \begin{exercise}
 Are $e^{x}$, $e^{x+1}$, $e^{2x}$, $\sin(x)$ linearly independent?
-If so, show it, if not, find a linear combination that gives $0$.
+If so, show it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 \exsol{%
 No.  $e^1 e^x -  e^{x+1} = 0$.
@@ -1402,7 +1403,7 @@ No.  $e^1 e^x -  e^{x+1} = 0$.
 
 \begin{exercise}
 Are $\sin(x)$, $x$, $x\sin(x)$ linearly independent?
-If so, show it, if not, find a linear combination that gives $0$.
+If so, show it, if not, find a nontrivial linear combination that gives $0$.
 \end{exercise}
 \exsol{%
 Yes.  (Hint: First note that $\sin(x)$ is bounded.  Then note that
@@ -1410,7 +1411,7 @@ $x$ and $x\sin(x)$ cannot be multiples of each other.)
 }
 
 \begin{exercise}
-Find an equation such that $y=\cos(x)$, $y=\sin(x)$, $y=e^x$ are solutions.
+Find a linear homogeneous constant-coefficient equation such that $y=\cos(x)$, $y=\sin(x)$, $y=e^x$ are solutions.
 \end{exercise}
 \exsol{%
 $y'''-y''+y'-y=0$
@@ -1577,8 +1578,8 @@ The errors from this approximation build up.
 After a
 long time, the state of the real-world system might be substantially
 different from our solution.  Also, we will
-see that in a mass-spring system, the amplitude is independent of the
-period.
+see that in a mass-spring system, the period is independent of the
+amplitude.
 This is not true for a pendulum.  Nevertheless, for reasonably short periods of time
 and small swings (that is, only small angles $\theta$),
 the approximation is reasonably good.
@@ -1610,7 +1611,7 @@ By a trigonometric identity
 A \cos (\omega_0 t) + B \sin (\omega_0 t) =
 C \cos ( \omega_0 t - \gamma ) ,
 \end{equation*}
-for two different constants $C$ and $\gamma$.
+for two different constants $C \geq 0$ and $\gamma$.
 One finds that $A = C \cos \gamma$ and $B = C \sin \gamma$,
 and therefore
 it is not hard to compute that $C= \sqrt{A^2 + B^2}$ and $\tan \gamma =
@@ -1826,9 +1827,10 @@ conditions, see \figurevref{mv:overdampedfig}.
 
 No oscillation happens.  In fact, the graph crosses the
 $t$-axis at most once.  To see why, we try to solve
-$0 = C_1 e^{r_1 t} + C_2 e^{r_2 t}$.
+$0 = C_1 e^{r_1 t} + C_2 e^{r_2 t}$, so
+$- C_1 e^{r_1 t} = C_2 e^{r_2 t}$.
 We can assume $C_2 \neq 0$.
-So $C_1 e^{r_1 t} = - C_2 e^{r_2 t}$ and using laws of exponents
+Using laws of exponents,
 \begin{equation*}
 \frac{-C_1}{C_2} = e^{(r_2-r_1) t} .
 \end{equation*}
@@ -1873,7 +1875,7 @@ dwell on critical damping.
 \diffyincludegraphics{width=3in}{width=4.5in}{mv-underdamped}{%
 A plot for t between 0 and 30.  Two decaying exponential curves one starting at (0,1)
 and one starting at (0, minus 1) are shown.  A sinusoidal-like curve winds between
-them, starting at the top curve, going down the bottom curve, then back up
+them, starting at the top curve, going down to the bottom curve, then back up
 and so on.}
 \caption{Underdamped motion with the envelope curves shown.\label{mv:underdampedfig}}
 \end{mywrapfig}
@@ -1909,7 +1911,7 @@ still have that $x(t) \to 0$ as $t \to \infty$.
 %mbxlatex \diffyincludegraphics{width=3in}{width=4.5in}{mv-underdamped}{%
 %mbxlatex A plot for t between 0 and 30.  Two decaying exponential curves one starting at (0,1)
 %mbxlatex and one starting at (0, minus 1) are shown.  A sinusoidal-like curve winds between
-%mbxlatex them, starting at the top curve, going down the bottom curve, then back up
+%mbxlatex them, starting at the top curve, going down to the bottom curve, then back up
 %mbxlatex and so on.}
 %mbxlatex \caption{Underdamped motion with the envelope curves shown.\label{mv:underdampedfig}}
 %mbxlatex \end{myfig}
@@ -2023,7 +2025,7 @@ $k=\unitfrac[\nicefrac{8}{9}]{N}{m}$ (and larger)
 
 \begin{exercise}
 Consider an RLC circuit with a resistor of 100 milliohms (0.1 ohms),
-inductor of inductance of 50 millihenries (0.05 henries), and a capacitor of 5 farads, with
+inductor of inductance 50 millihenries (0.05 henries), and a capacitor of 5 farads, with
 constant voltage.
 \begin{tasks}
 \task Set up the ODE for the current $I$.
@@ -2034,7 +2036,7 @@ constant voltage.
 \exsol{%
 a) $0.05 I'' + 0.1 I' + (\nicefrac{1}{5}) I = 0$
 \quad
-b) $I = C e^{-t} \cos(\sqrt{3} \, t - \gamma)$
+b) $I = A e^{-t} \cos(\sqrt{3} \, t) + B e^{-t} \sin(\sqrt{3} \, t)$
 \quad
 c) $I = 10 e^{-t} \cos(\sqrt{3} \, t) + \frac{10}{\sqrt{3}} e^{-t}
 \sin(\sqrt{3} \, t)$
@@ -2287,7 +2289,7 @@ we try $y_p = A e^{3x}$ as our guess and try to solve for $A$.
 
 \medskip
 
-When the right-hand side is a multiple of sines, cosines, exponentials,
+When the right-hand side is a product of sines, cosines, exponentials,
 and polynomials, we can use the product rule
 for differentiation to come up with a guess.  We
 need to guess a
@@ -2350,7 +2352,7 @@ C_1 e^{-3x} + C_2 e^{3x} + \frac{1}{6}\,xe^{3x} .
 
 It is possible that
 multiplying by $x$ does not get rid of all
-duplication.  Consider,
+duplication.  Consider
 \begin{equation*}
 y''-6y'+9y = e^{3x} .
 \end{equation*}
@@ -2868,7 +2870,7 @@ x = C_1 \cos (\omega t) + C_2 \sin (\omega t)
 \end{equation*}
 
 The important term is the last one (the particular solution we found).  
-This term grows without bound as $t \to \infty$.  In fact it
+The \myquote{amplitude} of this term grows without bound as $t \to \infty$.  In fact it
 oscillates 
 between $\frac{-F_0 t}{2m\omega}$ and
 $\frac{F_0 t}{2m\omega}$.  The first two terms only oscillate between

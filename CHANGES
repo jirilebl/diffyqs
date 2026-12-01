@@ -43,6 +43,10 @@ the coefficients as usual.
 <li>When saying that complex roots come in pairs, note that this is for
 "polynomials with real coefficients" so that the student doesn't get the
 incorrect idea.
+<li>In the exercises in section 2.3, be more explicit that it is the equations
+that we are just covering (linear homogeneous constant-coefficient) that the reader is to find.
+<li>In 2.4.2, when rewriting the cos and sin form to a single shifted cos
+form, note that we make C nonnegative, since that's what we make C anyway.
 <li>Reword the paragraph about the relationship between damping
 and the length of the transient region in 2.6.2 to fix an erratum.
 Add a note about what happens above critical damping, and also add 
