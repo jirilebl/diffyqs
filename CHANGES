@@ -74,6 +74,8 @@ by writing \(X=X(t).\)
 it with the t in there.
 <li>In Theorem 3.4.2, add a parenthetical that we are assuming that
 \(b\neq 0,\) which we were assuming implicitly.
+<li>Change the note on when the integrating factor method works for systems
+to be 1) correct 2) add two other cases when it works.
 <li>In the answer in the back for part c of Exercise 4.3.105,
 the remark about 50 terms is overstating it (that's using the simple
 error estimate), in reality you get to within 0.01 with 25 terms,

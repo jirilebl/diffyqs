@@ -4135,8 +4135,10 @@ because we will have to try a particular solution of the form
 \vec{c} \, t \sin (\omega t) +
 \vec{d} \, \cos (\omega t) .
 \end{equation*}
-That is assuming that the eigenvalues of the coefficient matrix are distinct.
-Note that if $\vec{c} \neq \vec{0}$, the amplitude of this solution grows without bound as $t$ grows.
+That is assuming that the eigenvalues of the coefficient matrix are distinct
+and $\omega \neq 0$ (if $\omega = 0$, we would have
+to try $\vec{c}t^2 + \vec{d}$).
+Then if $\vec{c} \neq \vec{0}$, the amplitude of this solution grows without bound as $t$ grows.
 
 \subsection{Exercises}
 
@@ -6177,13 +6179,15 @@ also satisfied (exercise).
 \end{example}
 
 For systems, the integrating factor method
-only works if $P$ does not depend on $t$, that is,
-$P$ is constant.  The
+works if $P$ does not depend on $t$, that is,
+$P$ is constant but not necessarily otherwise.  The
 problem is that in general
 \begin{equation*}
 \frac{d}{dt} \left[ e^{\int P(t)\,dt} \right] \neq P(t) \, e^{\int P(t)\,dt} ,
 \end{equation*}
 because matrix multiplication is not commutative.
+It will also work if $P(t)$ is diagonal or
+if it is a scalar function times a constant matrix.
 
 \subsubsection{Eigenvector decomposition}
 \index{eigenvector decomposition}
