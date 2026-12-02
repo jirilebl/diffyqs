@@ -17,7 +17,7 @@ equations and several dependent variables even if we start with
 a single equation.
 
 Given several dependent variables,
-suppose $y_1$, $y_2$, \ldots, $y_n$,
+say $y_1$, $y_2$, \ldots, $y_n$,
 we can have a differential equation involving all of them and their
 derivatives with respect to one independent variable $x$.
 For example, $y_1'' = f(y_1',y_2',y_1,y_2,x)$.
@@ -118,15 +118,15 @@ While we cannot always solve one variable at a time,
 we will try to salvage as much as possible from this technique.
 In a certain sense, to solve systems, we will still (try to) solve
 a bunch of single equations and put their solutions together.
-Let us not worry right now about how to solve systems yet.
+Let us not worry right now about how to solve systems.
 
 We will mostly consider \emph{\myindex{linear systems}}.
 \exampleref{example:simplesystem}
 is a \emph{\myindex{linear first-order system}}.
-It is linear as none of the dependent variables or their derivatives
-appear in nonlinear functions or with powers
-higher than one ($y_1$, $y_2$, $y_1'$, $y_2'$, constants, and functions of $x$
-can appear, but not $y_1y_2$ or ${(y_2')}^2$ or $y_1^3$).
+It is linear as the dependent variables and their derivatives
+appear linearly ($y_1$, $y_2$, $y_1'$, $y_2'$, and constants can appear as terms and can
+be multiplied by functions of $x$,
+but for example $y_1y_2$ or ${(y_2')}^2$ or $y_1^3$ or $\sin(y_1)$ cannot appear).
 Another, more
 complicated, example of a linear (second-order) system is
 \begin{equation*}
@@ -209,7 +209,7 @@ constants $A$ and $B$.  Since no salt is coming in or out of this closed system,
 the total amount of salt is constant.  That is, $x_1+x_2$ is constant,
 and so it equals $A+B$.
 Intuitively, if $A > B$, more salt will flow out of tank
-one than into it.  After a long time, we then expect
+1 than into it.  After a long time, we then expect
 the amount of salt in each tank to equalize. In other words,
 the solutions of both $x_1$ and $x_2$ should
 tend towards $\frac{A+B}{2}$ as
@@ -1273,13 +1273,16 @@ inverse,
 It is
 possible that the solution is not unique, or that no solution exists.
 It is easy to tell if a solution does not exist.  If during the row
-reduction you come up with a row where all the entries except the last one
-are zero (the last entry in a row corresponds to the right-hand side of the
+reduction you come up with a row where the last entry is
+nonzero but all the others are zero
+(the last entry in a row corresponds to the right-hand side of the
 equation), then the system is \emph{inconsistent\index{inconsistent system}} and
 has no solution.  For
 example, for a system of 3 equations and 3 unknowns, if you find a row
 such as $[\,0 \quad 0 \quad 0 ~\,|\,~ 1\,]$ in the augmented matrix,
-you know the system is inconsistent.  That row corresponds to $0=1$.
+the system is inconsistent.
+That row corresponds to the equation
+$0 x_1 + 0 x_2 + 0 x_3 = 1$ or, in other words, the impossible $0=1$.
 
 \medskip
 
@@ -1648,11 +1651,13 @@ principle of superposition, just like for single homogeneous linear equations.
 
 \begin{theorem}[Superposition]\index{superposition}
 Let
-${\vec{x}}' = P\vec{x}$ be a linear homogeneous system of ODEs.  Suppose
-that $\vec{x}_1,\vec{x}_2,\ldots,\vec{x}_n$ are $n$ solutions of the equation
+${\vec{x}}' = P\vec{x}$ be a linear homogeneous system of ODEs and suppose
+$P$ is either constant or continuous on an interval.
+If $\vec{x}_1,\vec{x}_2,\ldots,\vec{x}_n$ are $n$ solutions (on the given
+interval) of the equation
 and $c_1,c_2,\ldots,c_n$ are any constants, then
 \begin{equation} \label{syshom:eq1}
-\vec{x} = c_1 \vec{x}_1 + c_2 \vec{x}_2 + \cdots + c_n \vec{x}_n ,
+\vec{x} = c_1 \vec{x}_1 + c_2 \vec{x}_2 + \cdots + c_n \vec{x}_n
 \end{equation}
 is also a solution.
 Furthermore, if this is a system of $n$ equations ($P$ is $n\times n$), and
@@ -3078,7 +3083,7 @@ Which one we take
 depends on the initial
 conditions.  Note that the real part is
 a parametric equation for an ellipse.  Same with the imaginary part
-and in fact any linear combination of the two.
+and in fact any nonzero linear combination of the two.
 This is what happens in general when the eigenvalues are purely imaginary.
 So when the eigenvalues are purely imaginary, we get
 \emph{ellipses\index{ellipses (vector field)}} for the
@@ -3494,10 +3499,11 @@ arbitrary constants $a$ and $b$.
 
 \begin{theorem}
 Let $A$ be a real $n \times n$ matrix
-with $n$ distinct real negative (or zero) eigenvalues we
+with $n$ distinct real negative (or zero) eigenvalues,
+which we
 denote by $-\omega_1^2 > -\omega_2^2 > \cdots > -\omega_n^2$, and
 corresponding
-eigenvectors by
+eigenvectors
 $\vec{v}_1$, $\vec{v}_2$, \ldots, $\vec{v}_n$.  If $A$ is invertible
 (that is, if $\omega_1 > 0$), then
 \begin{equation*}
@@ -4330,8 +4336,8 @@ $x_2 =
 It may happen that a matrix $A$ has some \myquote{repeated} eigenvalues.
 That is, the characteristic equation $\det(A-\lambda I) = 0$ may have
 repeated roots.  This is actually unlikely to happen
-for a random matrix.  If we take a small perturbation of $A$ (we change the
-entries of $A$ slightly), we get a matrix with distinct eigenvalues.  As
+for a random matrix.  Almost any small perturbation of $A$ (we change the
+entries of $A$ slightly), gives a matrix with distinct eigenvalues.  As
 any system we want to solve in practice is an approximation to reality
 anyway, it is not absolutely indispensable to know how to solve these
 corner cases.  
@@ -4427,7 +4433,7 @@ eigenvectors.
 If an $n \times n$ matrix has fewer than $n$ linearly independent
 eigenvectors, it is said to be \emph{deficient\index{deficient matrix}}.
 Then there is at least
-one eigenvalue with its geometric multiplicity that is less than its
+one eigenvalue whose geometric multiplicity is less than its
 algebraic
 multiplicity.  We call this eigenvalue \emph{defective\index{defective
 eigenvalue}}
@@ -5301,7 +5307,7 @@ You will get
 an equation for the entries.  Now compute the square of $B$.
 \end{exercise}
 
-Matrices $B$ such that $B^k = 0$ for some $k$ are called
+Matrices $B$ such that $B^k = 0$ for some positive integer $k$ are called
 \emph{\myindex{nilpotent}}.  Computation of the matrix exponential for
 nilpotent matrices is easy by just writing down the first $k$ terms of
 the Taylor series.
@@ -5660,8 +5666,8 @@ I + t
 Just like the scalar version of the Taylor series approximation, the
 approximation will be better for small $t$ and worse for larger $t$.  For
 larger $t$, we will have to compute more terms.
-Let us see how we stack up against the real solution with $t=0.1$.  The
-approximate solution is approximately (rounded to 8 decimal places)
+Let us see how we stack up against the exact solution at $t=0.1$.  The
+approximate solution is (approximately, rounded to 8 decimal places)
 \begin{equation*}
 e^{0.1\,A} \approx
 I + 0.1\,A + \frac{0.1^2}{2}A^2 + \frac{0.1^3}{6}A^3
@@ -5671,7 +5677,7 @@ I + 0.1\,A + \frac{0.1^2}{2}A^2 + \frac{0.1^3}{6}A^3
 0.22233333 & 1.12716667 \\
 \end{bmatrix} .
 \end{equation*}
-Plugging $t=0.1$ into the real solution (rounded to 8 decimal places), we get
+Plugging $t=0.1$ into the exact solution (rounded to 8 decimal places), we get
 \begin{equation*}
 e^{0.1\,A} = 
 \begin{bmatrix}
@@ -5689,7 +5695,7 @@ I + A + \frac{1}{2}A^2 + \frac{1}{6}A^3
 6.33333333 & 6.66666667
 \end{bmatrix} ,
 \end{equation*}
-while the real value is (again rounded to 8 decimal places)
+while the exact value is (again rounded to 8 decimal places)
 \begin{equation*}
 e^{A} =
 \begin{bmatrix}
@@ -6204,7 +6210,10 @@ Take the equation
 {\vec{x}}' (t) = A \vec{x}(t) + \vec{f}(t) .
 \end{equation}
 Assume $A$ has $n$ linearly independent eigenvectors
-$\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_n$.  Write
+$\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_n$
+and let $\lambda_1,\lambda_2,\ldots, \lambda_n$
+be the corresponding eigenvalues.
+Write
 \begin{equation} \label{nhsys:decompx}
 \vec{x}(t) =
 \vec{v}_1 \, \xi_1(t) + 
@@ -7136,10 +7145,11 @@ If we have the system
 we can do \emph{\myindex{eigenvector decomposition}},
 just like for first-order systems.
 
-Let $\lambda_1, \lambda_2, \ldots, \lambda_n$ be the eigenvalues
-and $\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_n$ be eigenvectors.
-Again form the matrix %$E = [\, \vec{v}_1 \cdots \vec{v}_n \,]$.
-$E = [\, \vec{v}_1 \quad \vec{v}_2 \quad \cdots \quad \vec{v}_n \,]$.
+Again
+assume $A$ has $n$ linearly independent eigenvectors
+$\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_n$
+and let $\lambda_1,\lambda_2,\ldots, \lambda_n$
+be the corresponding eigenvalues.
 Write
 \begin{equation*}
 \vec{x}(t) =
@@ -7152,9 +7162,12 @@ Decompose $\vec{f}$ in terms of the eigenvectors
 \vec{f}(t) =
 \vec{v}_1 \, g_1(t) + 
 \vec{v}_2 \, g_2(t) + \cdots +
-\vec{v}_n \, g_n(t) ,
+\vec{v}_n \, g_n(t) .
 \end{equation*}
-where, again, $\vec{g} = E^{-1} \vec{f}$.
+If we form the (invertible) matrix
+$E = [\, \vec{v}_1 \quad \vec{v}_2 \quad \cdots \quad \vec{v}_n \,]$, then,
+as before,
+$\vec{g} = E^{-1} \vec{f}$.
 
 We plug in and as before we obtain
 \begin{equation*}

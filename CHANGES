@@ -61,6 +61,8 @@ we don't want the reader to think about at this point.
 sought is only an upper bound for the amplitude.  Also reword part a to
 subtly remind the reader of the difference between angular and regular
 frequency.
+<li>In Theorem 3.3.1, explicitly state that we want \(P\) to be constant or
+continuous on an interval we are working on.
 <li>When introducing the fundamental matrix solution in 3.3, emphasize that
 we still mean that the columns are solutions to the homogeneous equation (we
 are still in the context of Theorem 3.3.1), which the student might have
