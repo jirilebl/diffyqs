@@ -37,7 +37,7 @@ and the frequency domain.  For example, take the standard equation
 \begin{equation*}
 m x''(t) + c x'(t) + k x(t) = f(t) .
 \end{equation*}
-We can think of $t$ as time and $f(t)$ as incoming signal.  The Laplace
+We can think of $t$ as time and $f(t)$ as an incoming signal.  The Laplace
 transform will convert the equation from a differential equation in time to
 an algebraic (no derivatives) equation, where the new independent variable
 $s$ is thought of as the frequency.%
@@ -311,7 +311,8 @@ The existence is not difficult to see.  Let $f(t)$ be of exponential order,
 that is, $\lvert f(t) \rvert \leq M e^{ct}$ for all $t > 0$ (for simplicity $t_0 = 0$).
 Let $s > c$, or in other words $(s-c) > 0$.
 By the comparison theorem from calculus, the improper integral defining
-$\mathcal{L} \bigl\{ f(t) \bigr\}$ exists because the following integral exists
+$\mathcal{L} \bigl\{ f(t) \bigr\}$ exists because the following integral
+exists:
 \begin{equation*}
 \int_0^\infty e^{-st} ( M e^{ct} ) \,dt
 =
@@ -338,7 +339,8 @@ Then $f(t) = g(t)$ for all $t \geq 0$.
 
 Both theorems hold for piecewise continuous functions as well.
 Recall that piecewise continuous means that the function
-is continuous except perhaps at a discrete set of points, where it has jump
+is continuous except perhaps at a closed discrete set of points (isolated
+points that do not congregate anywhere), where it has jump
 discontinuities like the Heaviside function.  The Laplace transform, however, does
 not \myquote{see} values at the discontinuities.  So we can only conclude that
 $f(t) = g(t)$ outside of discontinuities.  For example, the unit step
@@ -590,9 +592,11 @@ $\frac{1}{s^2+2s+2}$
 
 \subsection{Transforms of derivatives}
 
-Let us see how the Laplace transform is used for differential equations.
-First we find the Laplace transform of the derivative of a function.
-Suppose $g(t)$ is a differentiable function
+Before we can use the Laplace transform for differential equations,
+we must first find the Laplace transform of the derivative of a function.
+Suppose $g(t)$ is a
+continuously differentiable ($g$ and $g'$ are continuous)
+function
 of exponential order, that is, $\lvert g(t) \rvert \leq M e^{ct}$ for some
 $M$ and $c$.  So $\mathcal{L} \bigl\{ g(t) \bigr\}$ exists, and what is more,
 $\lim_{t\to\infty} e^{-st}g(t) = 0$ when $s > c$.  Then
@@ -688,7 +692,7 @@ x(t) =\frac{1}{3}  \cos (t) -
 The procedure for linear constant-coefficient equations is as follows:
 Take an ordinary differential
 equation in the time variable $t$.  Apply the Laplace transform
-to transform the equation into an algebraic (non differential) equation in
+to transform the equation into an algebraic (non-differential) equation in
 the frequency domain.  All the $x(t)$, $x'(t)$, $x''(t)$, and so on, will
 be converted to $X(s)$, $sX(s) - x(0)$, $s^2X(s) - sx(0) - x'(0)$,
 and so on.
@@ -849,8 +853,8 @@ The plot of this solution is given in \figurevref{lt:heavisideexfig}.
 \capstart
 \diffyincludegraphics{width=3in}{width=4.5in}{lt-heavisideex}{%
 A plot of a function for t equals 0 to 20.  The function starts at zero
-and stays at zero until t equals 1 when it curves upwards and follows a slightly
-deformed sinusoid curve before settling into a regular sinusoid curve
+and stays at zero until t equals 1 when it curves upwards and follows one 
+sinusoid curve before settling into a slightly different sinusoid curve
 past t equals 5.}
 \caption{Plot of $x(t)$.\label{lt:heavisideexfig}}
 \end{myfig}
@@ -893,7 +897,8 @@ the equation is by observing the output $X(s)$ for a given input $F(s)$.
 Once $H(s)$ is known, you can find the output for any input.
 
 \begin{example}
-Given $x'' + \omega_0^2 x = f(t)$ (assume the initial conditions are zero),
+Given $x'' + \omega_0^2 x = f(t)$ (assume the initial conditions are zero
+and $\omega_0 > 0$),
 let us find the transfer function.
 
 First, we take the Laplace transform of the equation,
@@ -987,7 +992,7 @@ x(t) = e^t - 1 .
 \subsection{Periodic functions}
 
 The reader might ask: What about periodic functions as our input $f(t)$?
-That is, a function $f(t)$ where $f(t) = f(t+P)$ for some constant $P$ (the period).
+That is, a function $f(t)$ where $f(t) = f(t+P)$ for some constant $P > 0$ (the period).
 Well, let us compute $F(s)$:
 \begin{equation*}
 \begin{split}
@@ -1018,6 +1023,9 @@ F(s)
 As before, computing the inverse would be more complex and possibly
 involve consulting a table.  Let us not worry about computing the inverse
 here.
+We remark that for piecewise continuous
+periodic functions, the Laplace transform
+is guaranteed to exist for $s > 0$.
 
 \begin{example}
 Suppose $f(t)$ is a version of the \emph{\myindex{sawtooth}}, that is,
@@ -1089,8 +1097,8 @@ Hint: Differentiate under the integral sign.
 \end{exercise}
 
 \begin{exercise}
-Solve $x''' + x = t^3 u(t-1)$ for initial conditions $x(0) = 1$ and $x'(0) =
-0$, $x''(0) = 0$.
+Solve $x''' + x = t^3 u(t-1)$ for initial conditions $x(0) = 1$,
+$x'(0) = 0$, and $x''(0) = 0$.
 \end{exercise}
 
 \begin{exercise}
@@ -1258,7 +1266,8 @@ did one integration by parts.
 \end{example}
 
 \begin{example} \label{ltc:convsincosex}
-Take $f(t) = \sin (\omega t)$ and $g(t) = \cos (\omega t)$ for $t \geq 0$.
+Take $f(t) = \sin (\omega t)$ and $g(t) = \cos (\omega t)$ for $t \geq 0$
+(and $\omega \neq 0$).
 Then 
 \begin{equation*}
 (f*g)(t)
@@ -1306,7 +1315,8 @@ The first property means that $(f * g)(t) =
 The most interesting property for us is the following theorem.
 
 \begin{theorem}
-If $f(t)$ and $g(t)$ are of exponential order, then
+If $f(t)$ and $g(t)$ are of exponential order
+and piecewise continuous, then
 so is $(f*g)(t)$ and
 \begin{equation*}
 \mybxbg{~~
@@ -1643,7 +1653,7 @@ and understanding it tells us how the system responds to any input.
 Let us see what we mean by a pulse.
 The simplest kind of a pulse is a
 \emph{\myindex{rectangular pulse}}\index{pulse}
-defined by
+defined for $0 \leq a < b$ by
 \begin{equation*}
 \varphi(t) = 
 \begin{cases}
@@ -1802,6 +1812,7 @@ In particular,
 The Laplace transform of $\delta(t-a)$ (where $a \geq 0$) would be 
 the Laplace transform of the derivative of the Heaviside function
 $u(t-a)$, if the Heaviside function had a derivative.
+Assume that $a > 0$ for simplicity and to avoid some technicalities.
 First,
 \begin{equation*}
 {\mathcal{L}} \bigl\{ u(t-a) \bigr\} = \frac{e^{-as}}{s}.
@@ -2131,7 +2142,7 @@ Solve (find the impulse response)
 $x'' = \delta(t)$, $x(0) = 0$, $x'(0)=0$.
 \end{exercise}
 \exsol{%
-$x(t) = t$
+$x(t) = t$ for $t > 0$
 }
 
 \begin{exercise}
@@ -2139,7 +2150,7 @@ Solve (find the impulse response)
 $x' + a x = \delta(t)$, $x(0) = 0$.
 \end{exercise}
 \exsol{%
-$x(t) = e^{-at}$
+$x(t) = e^{-at}$ for $t > 0$
 }
 %$sX+aX = 1$
 %$X = \frac{1}{s+a}$
@@ -2176,7 +2187,7 @@ $3 \delta(t-1) + 2 t$
 \section{Solving PDEs with the Laplace transform}
 \label{laplacepde:section}
 
-\sectionnotes{1--1.5 lecture, can be skipped}
+\sectionnotes{1--1.5 lectures, can be skipped}
 
 The Laplace transform comes from the same family of transforms as does the
 Fourier series,%
@@ -2521,14 +2532,14 @@ we find
 %\end{equation*}
 %or
 \begin{equation*}
-{\mathcal L}^{-1}\left[\frac{1}{\sqrt{s}} e^{-\sqrt{s} x}\right] =
+{\mathcal L}^{-1}\left\{\frac{1}{\sqrt{s}} e^{-\sqrt{s} x}\right\} =
 \frac{1}{\sqrt{\pi t}} e^{\frac{-x^2}{4t}} .
 \end{equation*}
 So
 \begin{equation*}
 y(x,t) =
-{\mathcal L}^{-1} \left[
-F(s) \frac{-1}{\sqrt{s}} e^{-\sqrt{s} x}\right]
+{\mathcal L}^{-1} \left\{
+F(s) \frac{-1}{\sqrt{s}} e^{-\sqrt{s} x}\right\}
 =
 \int_0^t
 f(\tau) 

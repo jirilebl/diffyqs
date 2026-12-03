@@ -116,8 +116,17 @@ elsewhere.
 <li>In subsection 6.2.4, just say "behavior of the system" rather than
 "steady-state behavior of the system" since we don't discuss steady-state
 here.
+<li>In Example 6.2.3, assume explicitly \(\omega_0 \gt 0.\)
+<li>In subsection 6.2.6 remark on the existence
+of the Laplace transform for positive \(s\) for periodic
+functions.
+<li>In Example 6.3.2, assume explicitly that \(\omega \neq 0 .\)
+<li>Add explicitly "piecewise continuous" to Theorem 6.3.1.
+<li>In subsection 6.4.1, explicitly say that
+\(0 \leq a \lt b .\)
 <li>In Remark 6.4.1, do not use \(s\) as a dummy variable
 of integration, use \(\tau .\)
+<li>Also in Remark 6.4.1, just assume \(a \gt 0\) to avoid some technicalities.
 <li>On first page of 7.1, define the terms "coefficients" and "center"
 for completeness.
 <li>In Example 7.1.1, explicitly say what \(a_k\) and \(x_0\) are
