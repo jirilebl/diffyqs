@@ -123,7 +123,7 @@ $\lvert a_k \rvert \, {\lvert x-x_0 \rvert}^k \leq
 for all $k$.
 As the numbers $\lvert a_k \rvert \, {\lvert x_1-x_0 \rvert}^k$
 sum to some finite
-limit, summing smaller positive numbers
+limit, summing smaller nonnegative numbers
 $\lvert a_k \rvert \, {\lvert x-x_0 \rvert}^k$
 must also have a finite limit.
 Hence, the series must converge
@@ -131,7 +131,7 @@ absolutely at $x$. %  We have the following result.
 
 \begin{theorem}
 For a power series \eqref{ps:sereq1}, there exists a number
-$\rho$ (we allow $\rho=\infty$)
+$\rho \geq 0$ (we allow $\rho=\infty$)
 called the \emph{\myindex{radius of convergence}} such that
 the series converges absolutely on the interval
 $(x_0-\rho,x_0+\rho)$ and diverges when $x < x_0-\rho$ or $x > x_0+\rho$.
@@ -313,7 +313,7 @@ Sometimes the test must be applied to the series itself---to find
 the $L$ rather than the $A$.  For example, for the series
 $\sum_{m=1}^\infty 2^m x^{2m}$, we cannot apply the root test with the $A$
 as the coefficients of odd powers are $0$, that is,
-coefficient of $x^{k}$ is either $2^{k/2}$ if $k$ is even,
+the coefficient of $x^{k}$ is either $2^{k/2}$ if $k$ is even,
 or $0$ if $k$ is odd.
 We must work with the limit of $\sqrt[m]{\lvert 2^m x^{2m} \rvert}$,
 which equals $L = 2 {\lvert x \rvert}^2$.  This $L$ is less than $1$ when
@@ -377,7 +377,7 @@ need to take more and more terms of the Taylor series.
 \diffyincludegraphics{width=3in}{width=4.5in}{ps-sin}{%
 A plot of the sine function on the interval minus 10 to 10.
 Two approximations are also plotted that both come from the bottom of the
-picture, approach the sine function graph.  Both are very close to it
+picture and approach the sine function graph.  Both are very close to it
 in an interval around the origin, and both leave after a while through
 the top of the picture.  One of the approximations is close to the
 graph of the sine for a longer interval.}
@@ -616,8 +616,8 @@ and its radius of convergence.
 Find the Taylor series of
 $\dfrac{x}{4-x^2}$ around $x_0 = 0$
 and its radius of convergence.
-Hint: You will not be able to
-use the ratio test.
+Hint: You need to use the
+general ratio test directly on the series itself.
 \end{exercise}
 
 \begin{exercise}
@@ -736,7 +736,7 @@ and the functions
 \begin{equation*}
 \frac{Q(x)}{P(x)} \qquad \text{and} \qquad \frac{R(x)}{P(x)}
 \end{equation*}
-are nice and continuous at $x_0$.
+are nice and analytic at $x_0$.
 If $P(x_0) = 0$, then $x_0$
 is a \emph{\myindex{singular point}}.  Handling singular points is
 harder than handling ordinary points and so we now focus on ordinary points.
@@ -913,6 +913,7 @@ possible to sum:
 \end{split}
 \end{equation*}
 As $y''-xy$ is supposed to be $0$, we have $a_2 = 0$, and
+for $k \geq 1$,
 \begin{equation*}
 (k+2)\,(k+1) \,a_{k+2} - a_{k-1} = 0 ,
 \qquad
@@ -1643,11 +1644,14 @@ has a regular singular point at $x=0$, then there exists at least
 one solution of the form
 \begin{equation*}
 y = x^r \sum_{k=0}^\infty a_k x^k
-\quad \text{where} \quad a_0 \neq 0.
+\quad \text{where} \quad a_0 \neq 0 .
 \end{equation*}
 A solution of this form is called a
 \emph{\myindex{Frobenius-type solution}}.
 \end{theorem}
+
+In general, $r$ (and $a_k$) may be complex, though we focus
+on the real case.
 
 \pagebreak[2]
 The method usually breaks down like this:
@@ -1664,8 +1668,8 @@ terms, and write everything as a single series.
 \item
 The obtained series must be zero.  Setting the first
 coefficient (the one with the smallest power) in the series
-to zero we obtain the
-\emph{indicial equation}, which is a quadratic polynomial in $r$.
+to zero and assuming $a_0 \neq 0$, we obtain the
+\emph{indicial equation}, which is a quadratic polynomial equation in $r$.
 \item
 If the indicial equation has two real roots $r_1$ and $r_2$
 such that $r_1 - r_2$ is not an integer, then we have two linearly
@@ -1700,9 +1704,10 @@ y_1 = x^{r_1} \sum_{k=0}^\infty a_k x^{k} ,
 and the second linearly independent solution is of the form
 \begin{equation*}
 y_2 = x^{r_2} \sum_{k=0}^\infty b_k x^{k} + C (\ln x) y_1 ,
+\quad b_0 \neq 0,
 \end{equation*}
 where we plug $y_2$ into \eqref{eq:frobeniusmethod} and solve for the
-constants $b_k$ and $C$.
+constants $b_k$ and $C$ ($C=0$ is possible).
 \item
 Finally, if the indicial equation has complex roots, then solving
 for $a_k$ in the solution
@@ -1782,7 +1787,7 @@ of the form $y = x^{-1} \sum_{k=0}^\infty b_k x^{k}$ (with $b_0 \neq 0$).
 \end{exercise}
 
 Bessel functions are convenient constant multiples of $y_1$ and $y_2$.
-First, we define the \emph{gamma function}
+First, we define the \emph{gamma function} for $x > 0$:
 \begin{equation*}
 \Gamma(x) = \int_0^\infty t^{x-1} e^{-t} \, dt .
 \end{equation*}
@@ -1868,7 +1873,9 @@ general solution to Bessel's equation of order $n$:
 y = A J_n(x) + B Y_n(x) ,
 \end{equation*}
 for arbitrary constants $A$ and $B$.  Note that
-$Y_n(x)$ goes to negative infinity at $x=0$.   Many mathematical software
+$Y_n(x)$ goes to $\pm \infty$ as $x$ approaches $0$ from the right
+(it always goes to $-\infty$ except for negative odd $n$).
+Many mathematical software
 packages have
 the functions $J_n(x)$ and $Y_n(x)$ defined, so they can be used
 just like say $\sin(x)$ and $\cos(x)$.  In fact, Bessel functions
@@ -1903,7 +1910,7 @@ can be changed to
 $x^2 y'' + x y' + \lambda^2 x^2 y = 0$.  Changing variables
 $t = \lambda x$, we obtain, via the chain rule, the equation in $y$ and $t$:
 \begin{equation*}
-t^2 y'' + t y' + t^2 y = 0 ,
+t^2 \frac{d^2 y}{dt^2} + t \frac{dy}{dt} + t^2 y = 0 ,
 \end{equation*}
 which we recognize as Bessel's equation of order $0$.  Therefore the
 general solution is $y(t) = A J_0(t) + B Y_0(t)$, or in terms of $x$:
