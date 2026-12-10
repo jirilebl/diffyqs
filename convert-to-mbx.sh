@@ -80,6 +80,7 @@ if [ -e html ] ; then
 	mv html html.$RANDOM$RANDOM$RANDOM
 fi
 mkdir html
+mkdir html/external
 cd html
 cp -a ../figures .
 rm figures/.gitignore
@@ -91,6 +92,7 @@ rm figures/figurerun*
 rm figures/figure-concat*
 cp ../extra.css .
 cp ../logo.png .
+cp ../logo.png external/
 
 echo
 echo RUNNING xsltproc
@@ -106,6 +108,7 @@ mkdir _static
 mkdir _static/pretext
 cp -a ~/pretext/js _static/pretext/
 cp -a ~/pretext/css _static/pretext/
+cp -a ~/pretext/fonts _static/pretext/
 # this changes the background color to darker one
 cat _static/pretext/css/dist/theme-default-modern.css | sed 's/23241f/121212/' > _static/pretext/css/theme.css
 #cp _static/pretext/css/dist/theme-default-modern.css.map _static/pretext/css/

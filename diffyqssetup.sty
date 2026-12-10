@@ -142,6 +142,9 @@ transform},
 % Set up our index
 \makeindex
 
+% This is something for PreTeXT (use xref with @text="local")
+\newcommand{\localref}[1]{\ref{#1}}
+
 % Very simple indexing
 \newcommand{\myindex}[1]{#1\index{#1}}
 
